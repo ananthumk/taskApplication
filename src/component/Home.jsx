@@ -16,7 +16,7 @@ import comment from '../assets/comment.png'
 
 const sectionNames = ["To Do", "On Progress", "Done"];
 
-// Dummy initial data for cards
+
 const dummyTasks = {
   "To Do": [
     {
@@ -68,7 +68,7 @@ const priorityColor = (priority, status) => {
 
 const Home = () => {
   const dispatch = useDispatch();
-  // Use dummy data if Redux state is empty
+  
   const tasks = useSelector(state => {
     const board = state?.tasks?.board;
     if (
@@ -79,11 +79,11 @@ const Home = () => {
     }
     return board;
   });
-  const [showAdd, setShowAdd] = useState({}); // { section: true/false }
-  const [newTask, setNewTask] = useState({}); // { section: {title, description, priority} }
-  const [filterPriority, setFilterPriority] = useState(""); // "", "Low", "High"
+  const [showAdd, setShowAdd] = useState({}); 
+  const [newTask, setNewTask] = useState({}); 
+  const [filterPriority, setFilterPriority] = useState(""); 
 
-  // Add Task Handler
+  
   const handleAddTask = (section) => {
     const { title, description, priority } = newTask[section] || {};
     if (!title || !description) return;
@@ -95,7 +95,7 @@ const Home = () => {
     setNewTask({ ...newTask, [section]: {} });
   };
 
-  // Move Task Handler
+  
   const handleMoveTask = (fromSection, toSection, taskId) => {
     dispatch({
       type: "tasks/moveTask",
@@ -103,7 +103,7 @@ const Home = () => {
     });
   };
 
-  // Filtered tasks
+  
   const getFilteredTasks = (section) => {
     let list = tasks[section] || [];
     if (filterPriority)
@@ -112,7 +112,7 @@ const Home = () => {
   };
 
   return (
-    <div className='p-6 flex flex-col w-full gap-10'>
+    <div className='p-6  flex overflow-y-auto flex-col w-full gap-10'>
        <div className='flex justify-between items-center'>
          <div className='flex items-center gap-4'>
             <h1 className='font-bold text-2xl'>
@@ -131,7 +131,7 @@ const Home = () => {
        </div>
        <div className='flex justify-between items-center'>
           <div className='flex items-center gap-3'>
-              {/* Filter by priority */}
+              
               <div className='flex items-center border-1 border-[#787486] rounded-md py-1 px-2 gap-1'>
                    <img src={filter} alt='filter' className='w-4 h-4' />
                    <select
@@ -144,9 +144,9 @@ const Home = () => {
                      <option value="High">High Priority</option>
                      <option value="Completed">Completed</option>
                    </select>
-                   <img src={downArrow} alt='down-arrow' className='w-3 h-3' />
+                   
               </div>
-              {/* ...existing Today filter... */}
+              
               <div className='flex items-center border-1 border-[#787486] rounded-md py-1 px-2 gap-1'>
                    <img src={today} alt='today' className='w-4 h-4' />
                    <p className='text-[#787486] text-[12px]'>Today</p>
@@ -163,7 +163,7 @@ const Home = () => {
              <img src={four} alt='four' className='w-6 h-6' />
           </div>
        </div>
-       {/* Task Board */}
+       
        <div className='grid grid-cols-3 gap-10'>
         {sectionNames.map((section, idx) => (
           <div key={section} className='bg-[#F5F5F5] flex flex-col gap-3 p-3 rounded-md'>
@@ -186,7 +186,7 @@ const Home = () => {
               section === "On Progress" ? "bg-[#FFA500]" :
               "bg-[#76A5EA]"
             }`} />
-            {/* Add Task Form */}
+            
             {showAdd[section] && (
               <div className='bg-white p-2 rounded flex flex-col gap-2'>
                 <input
@@ -215,7 +215,7 @@ const Home = () => {
                 </div>
               </div>
             )}
-            {/* Task Cards */}
+            
             {getFilteredTasks(section).map((data, i) => (
               <div key={data.id} className='w-full p-2 rounded flex flex-col gap-1 bg-white'>
                 <div className='flex justify-between items-center'>
@@ -223,7 +223,7 @@ const Home = () => {
                     {data.status === "Completed" ? "Completed" : data.priority}
                   </p>
                   <div className='flex gap-1'>
-                    {/* Move left */}
+                    
                     {idx > 0 && (
                       <button
                         className='text-xs text-gray-400'
@@ -231,7 +231,7 @@ const Home = () => {
                         onClick={() => handleMoveTask(section, sectionNames[idx-1], data.id)}
                       >&lt;</button>
                     )}
-                    {/* Move right */}
+                    
                     {idx < sectionNames.length-1 && (
                       <button
                         className='text-xs text-gray-400'

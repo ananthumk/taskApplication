@@ -10,7 +10,7 @@ import lamp from '../assets/lamp-on.png'
 
 const Sidebar = () => {
   return (
-    <div className='w-[220px] min-h-[90vh] p-3 h-full border-r-2 border-gray-200'>
+    <div className='w-[220px] min-h-[90vh] overflow-hidden p-3 h-full border-r-2 border-gray-200'>
        <div className='flex p-4 flex-col gap-4'>
           <div className='flex items-center gap-3'>  
                <img src={menu} alt='menu' className='w-5 h-5' />

@@ -7,7 +7,7 @@ const store = configureStore({
   }
 });
 
-// Persist to localStorage
+
 store.subscribe(() => {
   localStorage.setItem('tasks_board', JSON.stringify(store.getState().tasks.board));
 });
